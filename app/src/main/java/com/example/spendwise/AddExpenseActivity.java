@@ -4,15 +4,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.Toast;
-import android.widget.ArrayAdapter;
 
 public class AddExpenseActivity extends AppCompatActivity {
 
     // UI Elements
     EditText etAmount, etNote;
-    Spinner spinnerCategory;
+    RadioGroup radioGroupCategory;
     Button btnSave;
 
     // Database Helper
@@ -26,32 +26,39 @@ public class AddExpenseActivity extends AppCompatActivity {
         // UI Elements හොයාගන්නවා
         etAmount = findViewById(R.id.etAmount);
         etNote = findViewById(R.id.etNote);
-        spinnerCategory = findViewById(R.id.spinnerCategory);
+        radioGroupCategory = findViewById(R.id.radioGroupCategory);
         btnSave = findViewById(R.id.btnSave);
 
         // Database එක හදනවා
         dbHelper = new DatabaseHelper(this);
 
-        // Category Spinner එකට අයිතම දානවා (Food, Transport, Bills)
-        String[] categories = {"Food", "Transport", "Bills", "Other"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categories);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerCategory.setAdapter(adapter);
-
         // Save Button එක ඔබද්දී වෙන දේ
         btnSave.setOnClickListener(v -> {
+            // Input කරන දේවල් ගන්නවා
             String amountStr = etAmount.getText().toString().trim();
             String note = etNote.getText().toString().trim();
-            String category = spinnerCategory.getSelectedItem().toString();
 
+            // Amount එක හිස්ද කියලා බලනවා
             if (amountStr.isEmpty()) {
                 Toast.makeText(AddExpenseActivity.this, "Please enter an amount", Toast.LENGTH_SHORT).show();
                 return;
             }
 
+            // තෝරාගත්තු Category එක ගන්නවා
+            int selectedId = radioGroupCategory.getCheckedRadioButtonId();
+            RadioButton selectedRadioButton = findViewById(selectedId);
+            String category = selectedRadioButton.getText().toString();
+
+            // Amount එක double එකකට වෙනස් කරනවා
             double amount = Double.parseDouble(amountStr);
-            dbHelper.addExpense(amount, category, note); // මේ පේළිය තියෙන්න ඕනේ
+
+            // Database එකට Save කරනවා
+            dbHelper.addExpense(amount, category, note);
+
+            // සාර්ථක පණිවිඩයක් පෙන්නනවා
             Toast.makeText(AddExpenseActivity.this, "Expense Saved!", Toast.LENGTH_SHORT).show();
+
+            // ආපහු Main තිරයට යනවා
             finish();
         });
     }

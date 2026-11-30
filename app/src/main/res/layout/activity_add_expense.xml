@@ -36,20 +36,45 @@
         android:layout_marginTop="8dp"
         android:layout_marginBottom="16dp"/>
 
-    <!-- Category -->
+    <!-- Category (Radio Buttons - Diagram එකට අනුව) -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Category"
         android:textSize="16sp"
         android:textStyle="bold"/>
-    <Spinner
-        android:id="@+id/spinnerCategory"
+
+    <RadioGroup
+        android:id="@+id/radioGroupCategory"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:background="#FFFFFF"
+        android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:layout_marginBottom="16dp"/>
+        android:layout_marginBottom="16dp"
+        android:background="#FFFFFF"
+        android:padding="8dp">
+
+        <RadioButton
+            android:id="@+id/radioFood"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Food"
+            android:checked="true"
+            android:textSize="16sp"/>
+
+        <RadioButton
+            android:id="@+id/radioTransport"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Transport"
+            android:textSize="16sp"/>
+
+        <RadioButton
+            android:id="@+id/radioBills"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Bills"
+            android:textSize="16sp"/>
+    </RadioGroup>
 
     <!-- Note / Date -->
     <TextView

@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.List;
 
@@ -11,6 +12,7 @@ public class DashboardActivity extends AppCompatActivity {
 
     TextView tvDashTotal, tvFoodTotal, tvTransportTotal, tvBillsTotal;
     Button btnViewExpenses;
+    ImageView btnDashSearch, btnDashProfile;
     DatabaseHelper dbHelper;
 
     @Override
@@ -23,6 +25,8 @@ public class DashboardActivity extends AppCompatActivity {
         tvTransportTotal = findViewById(R.id.tvTransportTotal);
         tvBillsTotal = findViewById(R.id.tvBillsTotal);
         btnViewExpenses = findViewById(R.id.btnViewExpenses);
+        btnDashSearch = findViewById(R.id.btnDashSearch);
+        btnDashProfile = findViewById(R.id.btnDashProfile);
         dbHelper = new DatabaseHelper(this);
 
         loadDashboardData();
@@ -30,6 +34,18 @@ public class DashboardActivity extends AppCompatActivity {
         // View All Expenses බොත්තම එබුවම MainActivity එකට යනවා
         btnViewExpenses.setOnClickListener(v -> {
             Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
+            startActivity(intent);
+        });
+
+        // Dashboard එකේ තියෙන Search අයිකන් එක
+        btnDashSearch.setOnClickListener(v -> {
+            Intent intent = new Intent(DashboardActivity.this, SearchActivity.class);
+            startActivity(intent);
+        });
+
+        // Dashboard එකේ තියෙන Profile අයිකන් එක
+        btnDashProfile.setOnClickListener(v -> {
+            Intent intent = new Intent(DashboardActivity.this, ProfileActivity.class);
             startActivity(intent);
         });
     }

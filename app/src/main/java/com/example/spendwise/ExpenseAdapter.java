@@ -11,15 +11,28 @@ import java.util.List;
 public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ViewHolder> {
 
     private List<Expense> expenseList;
+    private OnItemLongClickListener longClickListener;
 
+    // Long click interface
+    public interface OnItemLongClickListener {
+        void onItemLongClick(Expense expense);
+    }
+
+    // පළවෙනි Constructor එක (Delete කරන්න ඕන වෙනකොට පාවිච්චි කරන්නේ)
+    public ExpenseAdapter(List<Expense> expenseList, OnItemLongClickListener longClickListener) {
+        this.expenseList = expenseList;
+        this.longClickListener = longClickListener;
+    }
+
+    // දෙවෙනි Constructor එක (Search එකේදී අල්ලන්නේ නැතුව පෙන්නන්න විතරක්)
     public ExpenseAdapter(List<Expense> expenseList) {
         this.expenseList = expenseList;
+        this.longClickListener = null;
     }
 
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // item_expense.xml එක ලෝඩ් කරනවා
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_expense, parent, false);
         return new ViewHolder(view);
     }
@@ -28,10 +41,17 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Expense expense = expenseList.get(position);
 
-        // දත්ත ටික ලැයිස්තුවේ කොටුවලට දානවා
         holder.tvItemCategoryNote.setText(expense.getCategory() + " - " + expense.getNote());
         holder.tvItemAmount.setText("Rs. " + String.format("%.2f", expense.getAmount()));
         holder.tvItemDate.setText("Today");
+
+        // Long click එකක් තියෙනවා නම් විතරක් ඒක වැඩ කරන්න හදනවා
+        if (longClickListener != null) {
+            holder.itemView.setOnLongClickListener(v -> {
+                longClickListener.onItemLongClick(expense);
+                return true;
+            });
+        }
     }
 
     @Override

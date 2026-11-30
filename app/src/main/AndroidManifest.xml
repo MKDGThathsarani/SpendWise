@@ -10,19 +10,26 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SpendWise">
+        android:theme="@style/Theme.SpendWise"
+        tools:targetApi="31">
+
+        <!-- Splash Activity (මේක තමයි මුලින්ම ඕපන් වෙන්නේ) -->
         <activity
-            android:name=".AddExpenseActivity"
-            android:exported="false" />
-        <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- අනිත් Activities (මේවා එක එක පාරක් විතරයි තියෙන්නේ) -->
+        <activity android:name=".DashboardActivity" />
+        <activity android:name=".MainActivity" />
+        <activity android:name=".AddExpenseActivity" />
+        <activity android:name=".SearchActivity" />
+        <activity android:name=".ProfileActivity" />
+
     </application>
 
 </manifest>

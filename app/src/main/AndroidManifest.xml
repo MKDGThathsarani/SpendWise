@@ -13,7 +13,7 @@
         android:theme="@style/Theme.SpendWise"
         tools:targetApi="31">
 
-        <!-- මෙතන තමයි Splash එක ප්‍රධාන තිරය විදියට දාන්නේ -->
+        <!-- Splash Activity (මේක තමයි මුලින්ම ඕපන් වෙන්නේ) -->
         <activity
             android:name=".SplashActivity"
             android:exported="true">
@@ -23,9 +23,12 @@
             </intent-filter>
         </activity>
 
+        <!-- අනිත් Activities (මේවා එක එක පාරක් විතරයි තියෙන්නේ) -->
         <activity android:name=".DashboardActivity" />
         <activity android:name=".MainActivity" />
         <activity android:name=".AddExpenseActivity" />
+        <activity android:name=".SearchActivity" />
+        <activity android:name=".ProfileActivity" />
 
     </application>
 

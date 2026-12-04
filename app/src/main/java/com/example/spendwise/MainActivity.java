@@ -39,16 +39,14 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Search අයිකන් එක
+        // Search button eka
         btnSearch.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, SearchActivity.class);
-            startActivity(intent);
+            startActivity(new Intent(MainActivity.this, SearchActivity.class));
         });
 
-        // Profile අයිකන් එක
+        // Profile button eka
         btnProfile.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, ProfileActivity.class);
-            startActivity(intent);
+            startActivity(new Intent(MainActivity.this, ProfileActivity.class));
         });
     }
 
@@ -61,7 +59,8 @@ public class MainActivity extends AppCompatActivity {
     private void loadExpenses() {
         List<Expense> expenseList = dbHelper.getAllExpenses();
 
-        ExpenseAdapter adapter = new ExpenseAdapter(expenseList, expense -> {
+        ExpenseAdapter adapter = new ExpenseAdapter(expenseList, position -> {
+            Expense expense = expenseList.get(position);
             showDeleteDialog(expense);
         });
 

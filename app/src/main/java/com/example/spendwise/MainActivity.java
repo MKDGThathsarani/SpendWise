@@ -17,7 +17,7 @@ public class MainActivity extends AppCompatActivity {
     RecyclerView recyclerView;
     FloatingActionButton fabAddExpense;
     TextView tvTotalAmount;
-    ImageView btnSearch, btnProfile;
+    ImageView ivSearch, ivProfile;
     DatabaseHelper dbHelper;
 
     @Override
@@ -25,27 +25,23 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // UI Elements හොයාගන්නවා
         recyclerView = findViewById(R.id.recyclerView);
         fabAddExpense = findViewById(R.id.fabAddExpense);
         tvTotalAmount = findViewById(R.id.tvTotalAmount);
-        btnSearch = findViewById(R.id.btnSearch);
-        btnProfile = findViewById(R.id.btnProfile);
+        ivSearch = findViewById(R.id.ivSearch);
+        ivProfile = findViewById(R.id.ivProfile);
         dbHelper = new DatabaseHelper(this);
 
-        // Add Expense බොත්තම
         fabAddExpense.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, AddExpenseActivity.class);
             startActivity(intent);
         });
 
-        // Search button eka
-        btnSearch.setOnClickListener(v -> {
+        ivSearch.setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, SearchActivity.class));
         });
 
-        // Profile button eka
-        btnProfile.setOnClickListener(v -> {
+        ivProfile.setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, ProfileActivity.class));
         });
     }
@@ -59,9 +55,23 @@ public class MainActivity extends AppCompatActivity {
     private void loadExpenses() {
         List<Expense> expenseList = dbHelper.getAllExpenses();
 
-        ExpenseAdapter adapter = new ExpenseAdapter(expenseList, position -> {
-            Expense expense = expenseList.get(position);
-            showDeleteDialog(expense);
+        ExpenseAdapter adapter = new ExpenseAdapter(expenseList, new ExpenseAdapter.OnItemClickListener() {
+            @Override
+            public void onEditClick(int position) {
+                Expense e = expenseList.get(position);
+                Intent intent = new Intent(MainActivity.this, EditExpenseActivity.class);
+                intent.putExtra("id", e.getId());
+                intent.putExtra("amount", e.getAmount());
+                intent.putExtra("category", e.getCategory());
+                intent.putExtra("note", e.getNote());
+                intent.putExtra("date", e.getDate());
+                startActivity(intent);
+            }
+
+            @Override
+            public void onDeleteClick(int position) {
+                showDeleteDialog(expenseList.get(position));
+            }
         });
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -86,6 +96,4 @@ public class MainActivity extends AppCompatActivity {
                 .setNegativeButton("No", null)
                 .show();
     }
-
-
 }

@@ -4,7 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F7FA">
+    android:background="#F5F7FA"
+    android:padding="0dp">
 
     <!-- Header with Search and Profile Icons -->
     <LinearLayout

@@ -12,9 +12,9 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
-        // තත්පර 2කට පස්සේ Dashboard එකට යන්න
+        // තත්පර 2කට පස්සේ Login එකට යන්න
         new Handler().postDelayed(() -> {
-            Intent intent = new Intent(SplashActivity.this, DashboardActivity.class);
+            Intent intent = new Intent(SplashActivity.this, LoginActivity.class);
             startActivity(intent);
             finish(); // Splash එක වහන්න
         }, 2000);

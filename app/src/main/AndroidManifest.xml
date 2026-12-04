@@ -29,6 +29,8 @@
         <activity android:name=".AddExpenseActivity" />
         <activity android:name=".SearchActivity" />
         <activity android:name=".ProfileActivity" />
+        <activity android:name=".LoginActivity" />
+        <activity android:name=".SignupActivity" />
 
     </application>
 

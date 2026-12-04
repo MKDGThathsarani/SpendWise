@@ -11,7 +11,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "SpendWise.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
     private static final String TABLE_NAME = "expenses";
 
     public DatabaseHelper(Context context) {
@@ -27,12 +27,36 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "note TEXT, " +
                 "date TEXT)";
         db.execSQL(createTable);
+
+        db.execSQL("CREATE TABLE users(id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                " name TEXT, email TEXT UNIQUE, password TEXT)");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
+        db.execSQL("DROP TABLE IF EXISTS users");
         onCreate(db);
+    }
+
+    // --- USER METHODS - MEKA ONCREATE EKEN ELIYE ---
+
+    public boolean addUser(String name, String email, String password){
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("name", name);
+        cv.put("email", email);
+        cv.put("password", password);
+        long result = db.insert("users", null, cv);
+        return result != -1;
+    }
+
+    public boolean checkUser(String email, String password){
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM users WHERE email=? AND password=?", new String[]{email, password});
+        boolean exists = cursor.getCount() > 0;
+        cursor.close();
+        return exists;
     }
 
     // Add expense
@@ -48,7 +72,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return result != -1;
     }
 
-    // Oyage search method eka - meka class eka ATHULE thiyenna one
     public List<Expense> searchExpenses(String query) {
         List<Expense> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -77,19 +100,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return list;
     }
 
-    // All expenses ganna - Dashboard / History ekata
     public List<Expense> getAllExpenses() {
         return searchExpenses("");
     }
 
-    // Delete
     public void deleteExpense(int id) {
         SQLiteDatabase db = this.getWritableDatabase();
         db.delete(TABLE_NAME, "id=?", new String[]{String.valueOf(id)});
         db.close();
     }
 
-    // Total
     public double getTotal() {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT SUM(amount) FROM " + TABLE_NAME, null);

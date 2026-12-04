@@ -11,19 +11,16 @@ import java.util.List;
 public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ViewHolder> {
 
     private List<Expense> expenseList;
-    private OnItemLongClickListener longClickListener;
+    private OnItemClickListener listener;
 
-    public interface OnItemLongClickListener {
-        void onItemLongClick(int position);
+    public interface OnItemClickListener {
+        void onEditClick(int position);
+        void onDeleteClick(int position);
     }
 
-    public ExpenseAdapter(List<Expense> expenseList) {
+    public ExpenseAdapter(List<Expense> expenseList, OnItemClickListener listener) {
         this.expenseList = expenseList;
-    }
-
-    public ExpenseAdapter(List<Expense> expenseList, OnItemLongClickListener listener) {
-        this.expenseList = expenseList;
-        this.longClickListener = listener;
+        this.listener = listener;
     }
 
     @NonNull
@@ -41,9 +38,17 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ViewHold
         holder.tvItemAmount.setText("Rs. " + expense.getAmount());
         holder.tvItemDate.setText(expense.getDate());
 
+        // Click karama -> Edit
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onEditClick(holder.getAdapterPosition());
+            }
+        });
+
+        // Long Press karama -> Delete
         holder.itemView.setOnLongClickListener(v -> {
-            if (longClickListener != null) {
-                longClickListener.onItemLongClick(holder.getAdapterPosition());
+            if (listener != null) {
+                listener.onDeleteClick(holder.getAdapterPosition());
             }
             return true;
         });

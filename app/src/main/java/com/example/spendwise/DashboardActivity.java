@@ -29,25 +29,26 @@ public class DashboardActivity extends AppCompatActivity {
         btnDashProfile = findViewById(R.id.btnDashProfile);
         dbHelper = new DatabaseHelper(this);
 
-        loadDashboardData();
-
-        // View All Expenses බොත්තම එබුවම MainActivity එකට යනවා
         btnViewExpenses.setOnClickListener(v -> {
             Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
             startActivity(intent);
         });
 
-        // Dashboard එකේ තියෙන Search අයිකන් එක
         btnDashSearch.setOnClickListener(v -> {
             Intent intent = new Intent(DashboardActivity.this, SearchActivity.class);
             startActivity(intent);
         });
 
-        // Dashboard එකේ තියෙන Profile අයිකන් එක
         btnDashProfile.setOnClickListener(v -> {
             Intent intent = new Intent(DashboardActivity.this, ProfileActivity.class);
             startActivity(intent);
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadDashboardData();
     }
 
     private void loadDashboardData() {

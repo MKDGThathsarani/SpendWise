@@ -1,5 +1,6 @@
 package com.example.spendwise;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -36,7 +37,25 @@ public class SearchActivity extends AppCompatActivity {
         dbHelper = new DatabaseHelper(this);
 
         rvSearchResults.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new ExpenseAdapter(expenseList, position -> {
+
+        // Aluth Adapter - Click = Edit, Long Press = mokuth na
+        adapter = new ExpenseAdapter(expenseList, new ExpenseAdapter.OnItemClickListener() {
+            @Override
+            public void onEditClick(int position) {
+                Expense e = expenseList.get(position);
+                Intent intent = new Intent(SearchActivity.this, EditExpenseActivity.class);
+                intent.putExtra("id", e.getId());
+                intent.putExtra("amount", e.getAmount());
+                intent.putExtra("category", e.getCategory());
+                intent.putExtra("note", e.getNote());
+                intent.putExtra("date", e.getDate());
+                startActivity(intent);
+            }
+
+            @Override
+            public void onDeleteClick(int position) {
+                // Search eke Long Press karama mokuth karanna epa
+            }
         });
         rvSearchResults.setAdapter(adapter);
 
@@ -51,6 +70,13 @@ public class SearchActivity extends AppCompatActivity {
             }
             @Override public void afterTextChanged(Editable s) {}
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Edit karala aye Search ekata awama aluth data pennanna
+        loadData(etSearch.getText().toString());
     }
 
     private void loadData(String query) {

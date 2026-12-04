@@ -110,6 +110,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.close();
     }
 
+    // Update / Edit
+    public boolean updateExpense(int id, double amount, String category, String note, String date) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("amount", amount);
+        values.put("category", category);
+        values.put("note", note);
+        values.put("date", date);
+        int result = db.update(TABLE_NAME, values, "id=?", new String[]{String.valueOf(id)});
+        db.close();
+        return result > 0;
+    }
+
     public double getTotal() {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.rawQuery("SELECT SUM(amount) FROM " + TABLE_NAME, null);

@@ -1,22 +1,27 @@
 package com.example.spendwise;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
 public class SearchActivity extends AppCompatActivity {
 
     EditText etSearch;
-    RecyclerView recyclerViewSearch;
-    DatabaseHelper dbHelper;
+    RecyclerView rvSearchResults;
+    ImageView btnBack;
+    TextView tvResultCount, tvEmpty;
     ExpenseAdapter adapter;
-    List<Expense> allExpenses;
+    DatabaseHelper dbHelper;
+    List<Expense> expenseList = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,38 +29,49 @@ public class SearchActivity extends AppCompatActivity {
         setContentView(R.layout.activity_search);
 
         etSearch = findViewById(R.id.etSearch);
-        recyclerViewSearch = findViewById(R.id.recyclerViewSearch);
+        rvSearchResults = findViewById(R.id.rvSearchResults);
+        btnBack = findViewById(R.id.btnBack);
+        tvResultCount = findViewById(R.id.tvResultCount);
+        tvEmpty = findViewById(R.id.tvEmpty);
         dbHelper = new DatabaseHelper(this);
 
-        allExpenses = dbHelper.getAllExpenses();
-        adapter = new ExpenseAdapter(allExpenses, expense -> {});
-        recyclerViewSearch.setLayoutManager(new LinearLayoutManager(this));
-        recyclerViewSearch.setAdapter(adapter);
+        rvSearchResults.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new ExpenseAdapter(expenseList, position -> {
+        });
+        rvSearchResults.setAdapter(adapter);
 
-        // Search කරද්දී ලැයිස්තුව Filter වෙනවා
+        loadData("");
+
+        btnBack.setOnClickListener(v -> finish());
+
         etSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                filter(s.toString());
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                loadData(s.toString());
             }
-
-            @Override
-            public void afterTextChanged(Editable s) {}
+            @Override public void afterTextChanged(Editable s) {}
         });
     }
 
-    private void filter(String text) {
-        List<Expense> filteredList = new ArrayList<>();
-        for (Expense item : allExpenses) {
-            if (item.getCategory().toLowerCase().contains(text.toLowerCase()) ||
-                    item.getNote().toLowerCase().contains(text.toLowerCase())) {
-                filteredList.add(item);
+    private void loadData(String query) {
+        expenseList.clear();
+        expenseList.addAll(dbHelper.searchExpenses(query));
+        adapter.notifyDataSetChanged();
+
+        // His da nadda kiyala pennanawa
+        if (expenseList.isEmpty()) {
+            rvSearchResults.setVisibility(View.GONE);
+            tvEmpty.setVisibility(View.VISIBLE);
+            tvEmpty.setText("No expenses found for \"" + query + "\"");
+            tvResultCount.setText("Found: 0");
+        } else {
+            rvSearchResults.setVisibility(View.VISIBLE);
+            tvEmpty.setVisibility(View.GONE);
+            if (query == null || query.trim().isEmpty()) {
+                tvResultCount.setText("All Expenses - Found: " + expenseList.size());
+            } else {
+                tvResultCount.setText("Found: " + expenseList.size() + " for \"" + query + "\"");
             }
         }
-        adapter = new ExpenseAdapter(filteredList, expense -> {});
-        recyclerViewSearch.setAdapter(adapter);
     }
 }

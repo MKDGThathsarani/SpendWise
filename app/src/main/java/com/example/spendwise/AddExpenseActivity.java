@@ -7,6 +7,9 @@ import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Toast;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 public class AddExpenseActivity extends AppCompatActivity {
 
@@ -46,14 +49,21 @@ public class AddExpenseActivity extends AppCompatActivity {
 
             // තෝරාගත්තු Category එක ගන්නවා
             int selectedId = radioGroupCategory.getCheckedRadioButtonId();
+            if (selectedId == -1) {
+                Toast.makeText(AddExpenseActivity.this, "Please select a category", Toast.LENGTH_SHORT).show();
+                return;
+            }
             RadioButton selectedRadioButton = findViewById(selectedId);
             String category = selectedRadioButton.getText().toString();
 
             // Amount එක double එකකට වෙනස් කරනවා
             double amount = Double.parseDouble(amountStr);
 
+            // Date eka hadanawa
+            String date = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(new Date());
+
             // Database එකට Save කරනවා
-            dbHelper.addExpense(amount, category, note);
+            dbHelper.addExpense(amount, category, note, date);
 
             // සාර්ථක පණිවිඩයක් පෙන්නනවා
             Toast.makeText(AddExpenseActivity.this, "Expense Saved!", Toast.LENGTH_SHORT).show();
